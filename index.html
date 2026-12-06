@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>虹橋牧場</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f8edff;--muted:#c5b5dd;--line:#52426e;--pink:#ffb6dc}
+body{margin:0;background:radial-gradient(ellipse at top,#30204b,#161020 65%);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}
+main{max-width:1050px;margin:auto;padding:clamp(16px,4vw,42px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:.09em}h2{font-size:1.18rem}
+small,.hint{color:var(--muted);font-size:.875rem}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.panel{background:#211832;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.world{position:relative;background:#312049}
+canvas{display:block;width:100%;height:auto}
+.pad{padding:18px}.metrics{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+#balance{font-size:2.35rem;font-weight:800;font-variant-numeric:tabular-nums;color:#fff1bc}
+button{border:1px solid var(--line);border-radius:12px;background:#302247;color:inherit;padding:10px 14px;font:inherit;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){filter:brightness(1.2)}button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible{outline:3px solid #fbe799;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+.primary{width:100%;font-weight:800;background:var(--pink);color:#2d1232;border-color:transparent}
+.store{display:grid;gap:8px;margin:10px 0 18px}.item{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item small{display:block}.price{white-space:nowrap;color:#ffe4a1;font-variant-numeric:tabular-nums}
+.colors{display:flex;gap:5px;margin:12px 0}.colors span{height:8px;flex:1;border-radius:12px;background:#493858}
+#status{margin-top:10px;min-height:2.7em}footer{margin-top:16px}
+@media(max-width:690px){.layout{grid-template-columns:1fr}}
+</style>
+<main>
+<header><div><h1>虹橋牧場</h1><p class="hint">和獨角獸一起把七道色帶送回天空。</p></div><button id="sound" aria-pressed="false">音效關閉</button></header>
+<div class="layout">
+<section class="panel" aria-label="牧場">
+<div class="world"><canvas width="600" height="360" role="img" aria-label="夜空下守著虹橋的獨角獸"></canvas></div>
+<div class="pad">
+<div class="metrics"><div><strong id="balance">0</strong> 光滴</div><span class="hint" id="rate"></span></div>
+<button class="primary" id="gather"></button>
+<p class="hint" id="status" role="status">點擊收集光滴，再買一座露水池開始自動產光。</p>
+</div>
+</section>
+<section class="panel pad" aria-label="設施和虹橋">
+<h2>牧場設施</h2><div class="store" id="store"></div>
+<h2 id="bridgeTitle">虹橋</h2><div class="colors" id="colors" aria-hidden="true"></div>
+<p class="hint" id="bridgeHint"></p>
+<button class="primary" id="bridge" style="margin-top:12px"></button>
+</section>
+</div>
+<footer class="hint">自動儲存於這個瀏覽器，離線收益最多累積 2 小時。</footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const key = "rainbow-bridge-ranch-2332213k-v1";
+const colors = ["#ff789e","#ffad71","#ffe889","#a7ecab","#7de3e6","#a8a5ff","#eea9ff"];
+const names = ["赤","橙","黃","綠","青","藍","紫"];
+const bridgeCosts = [40,110,280,680,1550,3400,7200];
+const facilities = [
+  {name:"星角",base:10,growth:1.65,tap:2,rate:0},
+  {name:"露水池",base:15,growth:1.48,tap:0,rate:1},
+  {name:"雲棉田",base:75,growth:1.55,tap:0,rate:6},
+  {name:"稜鏡塔",base:330,growth:1.62,tap:0,rate:30}
+];
+const format = new Intl.NumberFormat("zh-Hant",{maximumFractionDigits:1});
+const fresh = {light:0,levels:[0,0,0,0],bands:0,time:Date.now(),sound:false};
+let state = fresh;
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && Number.isFinite(saved.light) && saved.light >= 0 &&
+      Number.isInteger(saved.bands) && saved.bands >= 0 && saved.bands <= colors.length &&
+      Number.isFinite(saved.time) && Array.isArray(saved.levels) &&
+      saved.levels.length === facilities.length &&
+      saved.levels.every(n => Number.isInteger(n) && n >= 0 && n <= 100)) {
+    state = {...saved,sound:saved.sound === true};
+  }
+} catch {}
+const boost = () => 1 + state.bands * .25;
+const tap = () => (1 + state.levels[0] * facilities[0].tap) * boost();
+const rate = () => facilities.reduce((sum,facility,i) => sum + facility.rate * state.levels[i],0) * boost();
+const price = i => Math.ceil(facilities[i].base * facilities[i].growth ** state.levels[i]);
+const elapsed = () => {
+  const now = Date.now();
+  const gain = Math.min(7200,Math.max(0,(now - state.time)/1000)) * rate();
+  state.light += gain;
+  state.time = now;
+  return gain;
+};
+function save() {
+  try { localStorage.setItem(key,JSON.stringify(state)); } catch {}
+}
+const offline = elapsed();
+if (offline >= 1) byId("status").textContent = "離線期間收集了 " + format.format(offline) + " 光滴。";
+const chips = colors.map(() => byId("colors").appendChild(document.createElement("span")));
+const items = facilities.map((facility,i) => {
+  const button = document.createElement("button");
+  button.className = "item";
+  button.innerHTML = "<span><strong></strong><small></small></span><span class='price'></span>";
+  const title = button.querySelector("strong");
+  const detail = button.querySelector("small");
+  const cost = button.querySelector(".price");
+  detail.textContent = facility.tap ? "+2 每次採集（加成前）" : "+" + facility.rate + " / 秒（加成前）";
+  button.onclick = () => {
+    elapsed();
+    if (state.levels[i] >= 100 || state.light < price(i)) return;
+    state.light -= price(i);
+    state.levels[i]++;
+    update(facility.name + "升至 Lv." + state.levels[i] + "。",520);
+  };
+  byId("store").appendChild(button);
+  return {button,title,cost};
+});
+let audio;
+function chime(hz) {
+  if (!state.sound || !window.AudioContext) return;
+  try {
+    audio ??= new AudioContext();
+    audio.resume().catch(() => {});
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+    oscillator.frequency.value = hz;
+    volume.gain.setValueAtTime(.055,audio.currentTime);
+    volume.gain.exponentialRampToValueAtTime(.001,audio.currentTime + .2);
+    oscillator.connect(volume).connect(audio.destination);
+    oscillator.start();
+    oscillator.stop(audio.currentTime + .21);
+  } catch {}
+}
+function render() {
+  const shown = format.format(Math.floor(state.light * 10) / 10);
+  byId("balance").textContent = shown;
+  byId("rate").textContent = "+" + format.format(rate()) + " 光滴／秒";
+  byId("gather").textContent = "採集光滴 +" + format.format(tap());
+  byId("sound").textContent = state.sound ? "音效開啟" : "音效關閉";
+  byId("sound").setAttribute("aria-pressed",state.sound);
+  items.forEach(({button,title,cost},i) => {
+    const max = state.levels[i] >= 100;
+    title.textContent = facilities[i].name + " · Lv." + state.levels[i];
+    cost.textContent = max ? "滿級" : format.format(price(i)) + " 光滴";
+    button.disabled = max || state.light < price(i);
+  });
+  chips.forEach((chip,i) => chip.style.background = i < state.bands ? colors[i] : "");
+  const complete = state.bands === colors.length;
+  byId("bridgeTitle").textContent = "虹橋 · " + state.bands + " / 7";
+  byId("bridgeHint").textContent = "採集與產量加成 +" + state.bands * 25 + "%";
+  byId("bridge").textContent = complete ? "虹橋已完工" :
+    "修復" + names[state.bands] + "色 · " + format.format(bridgeCosts[state.bands]) + " 光滴";
+  byId("bridge").disabled = complete || state.light < bridgeCosts[state.bands];
+}
+function update(message,note) {
+  if (message) byId("status").textContent = message;
+  chime(note);
+  save();
+  render();
+}
+byId("gather").onclick = () => {
+  elapsed();
+  state.light += tap();
+  update("",330);
+};
+byId("bridge").onclick = () => {
+  elapsed();
+  const cost = bridgeCosts[state.bands];
+  if (cost === undefined || state.light < cost) return;
+  state.light -= cost;
+  state.bands++;
+  draw();
+  update(state.bands === 7 ? "七道色帶都亮了！獨角獸現在可以穿越虹橋。" :
+    names[state.bands - 1] + "色亮起。每道色帶都讓採集和產量增加 25%。",
+    440 * 2 ** (state.bands / 12));
+};
+byId("sound").onclick = () => {
+  state.sound = !state.sound;
+  update("",660);
+};
+function draw() {
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const sky = ctx.createLinearGradient(0,0,0,360);
+  sky.addColorStop(0,"#1d163c");
+  sky.addColorStop(1,"#935775");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0,0,600,360);
+  function oval(x,y,w,h,color) {
+    ctx.beginPath();
+    ctx.ellipse(x,y,w,h,0,0,Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  function polygon(color,points) {
+    ctx.beginPath();
+    points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  for (let i=0;i<68;i++) {
+    oval((i*107+22)%600,(i*i*59+17)%255,i%9===0?2:1,i%9===0?2:1,"#ffdeea");
+  }
+  oval(495,77,33,33,"#fff0b6");
+  oval(508,67,28,28,"#342044");
+  colors.forEach((color,i) => {
+    ctx.beginPath();
+    ctx.ellipse(300,284,234-i*10,221-i*10,0,Math.PI,2*Math.PI);
+    ctx.strokeStyle = i < state.bands ? color : "#dfb3d133";
+    ctx.lineWidth = 7;
+    ctx.stroke();
+  });
+  oval(86,366,218,115,"#4d345e");
+  oval(493,378,230,117,"#473354");
+  oval(297,420,370,146,"#2c2445");
+  for (let i=0;i<22;i++) oval((i*79+13)%600,303+(i*i*17)%53,2,1,"#92608e");
+  const x = state.bands === 7 ? 390 : 202;
+  ctx.save();
+  ctx.translate(x,234);
+  oval(2,68,59,10,"#19172d");
+  polygon("#d873ac",[[-35,12],[-64,9],[-80,30],[-61,25],[-44,29]]);
+  polygon("#fff0f3",[[-32,22],[-15,25],[-22,65],[-33,65],[-29,49],[-37,42]]);
+  polygon("#e4c6eb",[[7,20],[22,22],[26,65],[15,65],[13,52],[4,41]]);
+  oval(-6,23,39,21,"#fff0f3");
+  polygon("#fff0f3",[[10,22],[9,-13],[30,-22],[42,-1],[24,30]]);
+  polygon("#df8fca",[[26,-29],[7,-27],[-5,-13],[1,8],[12,-2],[17,-18]]);
+  polygon("#fff0f3",[[17,-20],[16,-39],[31,-28]]);
+  polygon("#ffe28c",[[35,-25],[51,-47],[43,-19]]);
+  oval(33,-12,25,16,"#fff0f3");
+  oval(51,-5,12,7,"#f6c7df");
+  oval(39,-15,3,3,"#352041");
+  oval(45,-8,4,2,"#eea5cb");
+  ctx.restore();
+}
+draw();
+render();
+setInterval(() => { elapsed(); render(); },250);
+setInterval(save,5000);
+addEventListener("pagehide",() => { elapsed(); save(); });
+document.addEventListener("visibilitychange",() => { elapsed(); save(); render(); });
+</script>
+</html>
