@@ -1,9 +1,11 @@
-# 虹橋牧場
+# Rainbow Bridge Ranch
 
-一款以 js13kGames 2026「獨角獸與彩虹」為題的增量遊戲。收集光滴、購買產光設施，依序修復七道色帶。每道色帶讓採集與自動產量增加 25%。
+[繁體中文（台灣）](README.zh-TW.md) · [简体中文（中国）](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [Italiano](README.it.md) · [العربية](README.ar.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md)
 
-下載 [遊戲 ZIP](rainbow-bridge-ranch.zip)（4,884 bytes），解壓縮後開啟 `index.html` 即可遊玩。原始碼、畫面和音效都在同一個 HTML 檔。遊戲自動儲存，離線收益上限為兩小時。
+An incremental game for the js13kGames 2026 theme, “Unicorns and Rainbows.” Collect light drops, buy light-producing facilities, and restore the seven color bands in order. Each band increases manual collection and automatic production by 25%.
 
-## 重新打包
+Download the [game ZIP](rainbow-bridge-ranch.zip) (4,884 bytes), extract it, and open `index.html` to play. The source code, visuals, and sounds are all in one HTML file. Progress saves automatically, and offline earnings are capped at two hours.
 
-原始碼毋需建置。在 PowerShell 執行 `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force`。確認 ZIP 根目錄有 `index.html`，且總大小不超過 13,312 bytes。參考 [js13kGames 2026 規則](https://js13kgames.com/2026/rules)。
+## Repackaging
+
+The source needs no build step. Run `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` in PowerShell. Make sure `index.html` is at the root of the ZIP and the archive is no larger than 13,312 bytes. See the [js13kGames 2026 rules](https://js13kgames.com/2026/rules).
