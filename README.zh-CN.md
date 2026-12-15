@@ -9,3 +9,5 @@
 ## 重新打包
 
 源代码无需构建。在 PowerShell 中运行 `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force`。确保 `index.html` 位于 ZIP 根目录，且压缩包总大小不超过 13,312 字节。参阅 [js13kGames 2026 规则](https://js13kgames.com/2026/rules)。
+
+本项目的原创内容采用双重许可，你可以任选其一：[MIT-0 OR 0BSD](LICENSE.md)。

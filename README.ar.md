@@ -9,3 +9,5 @@
 ## إعادة إنشاء الأرشيف
 
 لا تحتاج الشفرة المصدرية إلى بناء. نفّذ `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` في PowerShell. تأكد من وجود `index.html` في جذر ملف ZIP ومن أن الحجم الإجمالي لا يتجاوز 13,312 بايت. راجع [قواعد js13kGames 2026](https://js13kgames.com/2026/rules).
+
+مواد المشروع الأصلية مرخّصة بموجب [MIT-0 OR 0BSD](LICENSE.md)، ولك اختيار أحد الترخيصين.

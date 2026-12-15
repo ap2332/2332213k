@@ -9,3 +9,5 @@
 ## Повторная упаковка
 
 Сборка исходного кода не нужна. Выполните `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` в PowerShell. Убедитесь, что `index.html` находится в корне ZIP, а размер архива не превышает 13 312 байт. См. [правила js13kGames 2026](https://js13kgames.com/2026/rules).
+
+Оригинальные материалы проекта доступны по одной из лицензий на выбор: [MIT-0 OR 0BSD](LICENSE.md).

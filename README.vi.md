@@ -9,3 +9,5 @@ Tải [ZIP của trò chơi](rainbow-bridge-ranch.zip) (4.884 byte), giải nén
 ## Đóng gói lại
 
 Không cần biên dịch mã nguồn. Chạy `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` trong PowerShell. Kiểm tra `index.html` nằm ở thư mục gốc của ZIP và tổng kích thước không vượt quá 13.312 byte. Xem [thể lệ js13kGames 2026](https://js13kgames.com/2026/rules).
+
+Nội dung gốc của dự án được cấp phép theo một trong hai giấy phép: [MIT-0 OR 0BSD](LICENSE.md).

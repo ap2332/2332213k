@@ -9,3 +9,5 @@ Baixe o [ZIP do jogo](rainbow-bridge-ranch.zip) (4.884 bytes), extraia o conteú
 ## Reempacotamento
 
 O código-fonte não precisa ser compilado. Execute `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` no PowerShell. Confirme que `index.html` está na raiz do ZIP e que o arquivo não excede 13.312 bytes. Consulte as [regras da js13kGames 2026](https://js13kgames.com/2026/rules).
+
+O material original do projeto está disponível sob [MIT-0 OR 0BSD](LICENSE.md), à sua escolha.

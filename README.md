@@ -9,3 +9,5 @@ Download the [game ZIP](rainbow-bridge-ranch.zip) (4,884 bytes), extract it, and
 ## Repackaging
 
 The source needs no build step. Run `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` in PowerShell. Make sure `index.html` is at the root of the ZIP and the archive is no larger than 13,312 bytes. See the [js13kGames 2026 rules](https://js13kgames.com/2026/rules).
+
+The original project material is licensed under your choice of [MIT-0 OR 0BSD](LICENSE.md).
