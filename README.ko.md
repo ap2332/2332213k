@@ -10,4 +10,4 @@ js13kGames 2026의 주제인 ‘유니콘과 무지개’를 바탕으로 한 �
 
 소스는 빌드할 필요가 없습니다. PowerShell에서 `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force`를 실행하세요. `index.html`가 ZIP의 루트에 있고 전체 크기가 13,312바이트를 넘지 않는지 확인하세요. [js13kGames 2026 규칙](https://js13kgames.com/2026/rules)을 참고하세요.
 
-프로젝트의 자체 제작 부분에는 [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) 중 하나를 선택해 적용할 수 있습니다.
+프로젝트의 자체 제작 부분에는 [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) OR [CC0-1.0](LICENSE-cc0.md) 중 하나를 선택해 적용할 수 있습니다.

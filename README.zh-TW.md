@@ -10,4 +10,4 @@
 
 原始碼毋需建置。在 PowerShell 執行 `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force`。確認 ZIP 根目錄有 `index.html`，且總大小不超過 13,312 bytes。參考 [js13kGames 2026 規則](https://js13kgames.com/2026/rules)。
 
-本專案的原創內容採雙授權，可擇一使用：[MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md)。
+本專案的原創內容採三種授權，可擇一使用：[MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) OR [CC0-1.0](LICENSE-cc0.md)。

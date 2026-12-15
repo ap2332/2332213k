@@ -10,4 +10,4 @@ js13kGames 2026 のテーマ「ユニコーンと虹」を題材にしたイン�
 
 ソースのビルドは不要です。PowerShell で `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` を実行します。`index.html` が ZIP のルートにあり、全体で 13,312 バイト以下であることを確認してください。[js13kGames 2026 のルール](https://js13kgames.com/2026/rules)を参照してください。
 
-このプロジェクトのオリジナル部分は、[MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) のいずれかを選んで利用できます。
+このプロジェクトのオリジナル部分は、[MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) OR [CC0-1.0](LICENSE-cc0.md) のいずれかを選んで利用できます。
