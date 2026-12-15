@@ -10,4 +10,4 @@ Unduh [ZIP gim](rainbow-bridge-ranch.zip) (4.884 byte), ekstrak, lalu buka `inde
 
 Kode sumber tidak perlu dibangun. Jalankan `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` di PowerShell. Pastikan `index.html` ada di direktori akar ZIP dan ukuran arsip tidak lebih dari 13.312 byte. Lihat [aturan js13kGames 2026](https://js13kgames.com/2026/rules).
 
-Materi asli proyek ini dilisensikan dengan pilihan [MIT-0 OR 0BSD](LICENSE.md).
+Materi asli proyek ini dilisensikan dengan pilihan [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md).

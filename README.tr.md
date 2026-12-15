@@ -10,4 +10,4 @@ js13kGames 2026’nın “Tek Boynuzlu Atlar ve Gökkuşakları” temasına day
 
 Kaynak kodu derleme gerektirmez. PowerShell’de `Compress-Archive -LiteralPath index.html -DestinationPath rainbow-bridge-ranch.zip -Force` komutunu çalıştır. `index.html` dosyasının ZIP’in kökünde olduğunu ve arşivin 13.312 baytı aşmadığını doğrula. [js13kGames 2026 kuralları](https://js13kgames.com/2026/rules) sayfasına bak.
 
-Projenin özgün içeriği için [MIT-0 OR 0BSD](LICENSE.md) lisanslarından birini seçebilirsiniz.
+Projenin özgün içeriği için [MIT-0](LICENSE-mit-0.md) OR [0BSD](LICENSE-0bsd.md) lisanslarından birini seçebilirsiniz.
